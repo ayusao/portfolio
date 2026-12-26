@@ -5,31 +5,38 @@ interface Props {
   id: string;
   heading: string;
   entries: Entry[];
+  compact?: boolean;
 }
 
-const { id, heading, entries } = Astro.props;
+const { id, heading, entries, compact = false } = Astro.props;
 ---
 
 <section aria-labelledby={id}>
   <h2 id={id}>{heading}</h2>
-  {
-    entries.map((entry) => (
-      <article>
-        <div class="entry-header">
-          <h3>{entry.href ? <a href={entry.href}>{entry.title}</a> : entry.title}</h3>
-          {entry.dates && <span class="dates">{entry.dates}</span>}
-        </div>
-        {entry.place && <p class="place">{entry.place}</p>}
-        {entry.summary && <p>{entry.summary}</p>}
-        {entry.points && (
-          <ul>
-            {entry.points.map((point) => (
-              <li>{point}</li>
-            ))}
-          </ul>
-        )}
-        {entry.tools && <p class="tools">{entry.tools.join(', ')}</p>}
-      </article>
-    ))
-  }
+  <div class:list={['entries', { compact }]}>
+    {
+      entries.map(({ title, href, place, dates, summary, points, tools }) => (
+        <article>
+          <div class="entry-header">
+            <div class="entry-title">
+              <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+              {compact && place && <p class="muted">{place}</p>}
+            </div>
+            {dates && <span class="dates">{dates}</span>}
+            {!dates && tools && <span class="tools">{tools.join(' · ')}</span>}
+          </div>
+          {!compact && place && <p class="muted">{place}</p>}
+          {summary && <p>{summary}</p>}
+          {points && (
+            <ul>
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          )}
+          {dates && tools && <p class="tools">{tools.join(' · ')}</p>}
+        </article>
+      ))
+    }
+  </div>
 </section>

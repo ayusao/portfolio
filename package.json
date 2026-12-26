@@ -9,6 +9,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
     "astro": "^7.5.3"
   },
   "devDependencies": {
