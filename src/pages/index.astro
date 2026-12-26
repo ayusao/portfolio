@@ -1,0 +1,25 @@
+---
+import Section from '../components/Section.astro';
+import Skills from '../components/Skills.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activities, education, links, profile, projects, work } from '../data/site';
+---
+
+<BaseLayout title={`${profile.name}, Software Engineer`} description={profile.description}>
+  <header>
+    <h1>{profile.name}</h1>
+    <p class="role">{profile.role}</p>
+    <nav aria-label="Contact and profiles">
+      {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+  </header>
+
+  <main>
+    <p class="about">{profile.about}</p>
+    <Section id="work" heading="Work" entries={work} />
+    <Section id="projects" heading="Projects" entries={projects} />
+    <Skills />
+    <Section id="education" heading="Education" entries={education} />
+    <Section id="activities" heading="Activities" entries={activities} />
+  </main>
+</BaseLayout>

@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #141816);
+  --ink: light-dark(#1b211e, #e6ebe8);
+  --muted: light-dark(#59635e, #9ba7a1);
+  --line: light-dark(#dfe5e2, #2c3430);
+  --accent: light-dark(#1f6f54, #7fd0ad);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 5rem) 1.25rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Text-height links are too small to tap reliably on phones. */
+nav a {
+  padding: 0.5rem 0;
+}
+
+section {
+  margin-top: 2.75rem;
+}
+
+.about {
+  margin-top: 1.25rem;
+}
+
+article + article {
+  margin-top: 1.5rem;
+}
+
+.entry-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.role {
+  margin-top: 0.35rem;
+  font-size: 1.125rem;
+}
+
+.role,
+.dates,
+.place,
+.tools {
+  color: var(--muted);
+}
+
+.dates,
+.tools {
+  font-size: 0.9375rem;
+}
+
+.tools {
+  margin-top: 0.5rem;
+}
+
+ul {
+  margin-top: 0.6rem;
+  padding-left: 1.2rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+li::marker {
+  color: var(--accent);
+}
+
+dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}
+
+@media (max-width: 36rem) {
+  dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    padding: 0;
+  }
+}
