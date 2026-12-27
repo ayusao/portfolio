@@ -1,0 +1,11 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+// Email opens the mail app, so a new tab would stay behind empty.
+const newTab = !href.startsWith('mailto:');
+---
+
+<a href={href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}><slot />{newTab && <span class="visually-hidden"> (opens in a new tab)</span>}</a>

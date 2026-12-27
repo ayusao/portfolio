@@ -147,6 +147,31 @@ p.tools {
   margin-top: 0.5rem;
 }
 
+.video {
+  /* An inline-block doesn't get the link's underline. */
+  display: inline-block;
+  margin-left: 0.5rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.video svg {
+  margin-right: 0.2rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  fill: currentColor;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .compact {
   gap: 0.5rem;
 }

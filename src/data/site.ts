@@ -1,6 +1,8 @@
 export interface Entry {
   title: string;
   href?: string;
+  /** The link plays a video, so it gets a play icon. */
+  video?: boolean;
   place?: string;
   dates?: string;
   summary?: string;
@@ -12,9 +14,9 @@ export const profile = {
   name: 'Aayusha Odari',
   role: 'Software engineer in Nepal, working remotely',
   description:
-    'Aayusha Odari is a software engineer in Nepal who works with React, Node.js and AI assistants.',
+    'Aayusha Odari is a software engineer in Nepal who works with React and Node.js.',
   about:
-    'Hi! At work I build React screens and the Node.js services behind them. Lately, much of that is AI voice and chat assistants. In my own time I am learning how systems behave when something fails.',
+    'Hi! At work I build React screens and the Node.js services behind them. In my own time I am learning how systems behave when something fails.',
 };
 
 export const links = [
@@ -41,14 +43,21 @@ export const sections: SectionData[] = [
       {
         title: 'Software Engineer',
         place: 'Growthzilla Inc., California, US (remote)',
-        dates: 'May 2025 – present',
+        dates: 'Dec 2025 – present',
         points: [
-          'Build and maintain dashboard and backend features, including billing screens, user sessions and a grid view for staff schedules.',
-          'Integrated AI voice and chat agents into the dashboard, with the React setup pages and the Node.js APIs behind them.',
-          'Developed the first version of a chat assistant for creating SMS and email campaigns with the Claude API.',
+          'Build and maintain dashboard features and the services behind them, including billing screens and a grid view for staff schedules.',
           'Automated a daily check that compares card terminal totals with recorded sales and sends an alert when they do not match.',
+          'Helped add AI voice and chat assistants to the product, mainly the setup pages and their APIs.',
         ],
         tools: ['React', 'Node.js', 'Express', 'MySQL', 'Redis', 'Cloudflare Workers'],
+      },
+      {
+        title: 'Software Engineer Intern',
+        place: 'Growthzilla Inc., California, US (remote)',
+        dates: 'May 2025 – Nov 2025',
+        points: [
+          'Built pages for no-shows and cancellations, including charging fees to saved cards.',
+        ],
       },
     ],
   },
@@ -69,16 +78,19 @@ export const sections: SectionData[] = [
         tools: ['Python', 'Computer vision'],
       },
       {
-        title: 'Vizuo',
-        href: 'https://github.com/Mavis021/VIZUO',
-        summary: 'Shows how sorting and searching algorithms work, step by step. Team project.',
-        tools: ['JavaScript', 'HTML', 'CSS'],
+        title: 'XenoLingo',
+        href: 'https://github.com/A-atmos/XenoLingo',
+        summary:
+          'Helps people learn Indigenous languages such as Newari. Team project, winner of the MBM IdeaX Hackathon.',
+        tools: ['Unity', 'C#'],
       },
       {
-        title: 'ShiroVerse',
-        href: 'https://github.com/ayusao/shiroVerse-0.2',
-        summary: 'A small 2D game with a maze, a river crossing and a breakout level. Made by two of us.',
-        tools: ['C++', 'OpenGL'],
+        title: 'Muse',
+        href: 'https://www.youtube.com/watch?v=mObhz98m0iQ',
+        video: true,
+        summary:
+          'A museum guide that recognizes exhibits from photos and answers questions about them. Team project, Fusemachines AI Fellowship.',
+        tools: ['Flask', 'React', 'YOLOv8'],
       },
     ],
   },
@@ -101,7 +113,6 @@ export const sections: SectionData[] = [
     entries: [
       { title: 'Technical Manager', place: 'Pulchowk Girls', dates: '2023 – 2024' },
       { title: 'React workshop mentor', place: 'Girls to Code, LOCUS 2024', dates: '2023' },
-      { title: 'Winning team', place: 'MBM IdeaX Hackathon' },
     ],
   },
 ];

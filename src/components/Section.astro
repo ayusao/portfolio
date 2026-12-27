@@ -1,5 +1,6 @@
 ---
 import type { Entry } from '../data/site';
+import Link from './Link.astro';
 
 interface Props {
   id: string;
@@ -15,11 +16,25 @@ const { id, heading, entries, compact = false } = Astro.props;
   <h2 id={id}>{heading}</h2>
   <div class:list={['entries', { compact }]}>
     {
-      entries.map(({ title, href, place, dates, summary, points, tools }) => (
+      entries.map(({ title, href, video, place, dates, summary, points, tools }) => (
         <article>
           <div class="entry-header">
             <div class="entry-title">
-              <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+              <h3>
+                {href ? (
+                  <Link href={href}>
+                    {title}
+                    {video && (
+                      <span class="video">
+                        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0.5v9l8-4.5z" /></svg>
+                        Video
+                      </span>
+                    )}
+                  </Link>
+                ) : (
+                  title
+                )}
+              </h3>
               {compact && place && <p class="muted">{place}</p>}
             </div>
             {dates && <span class="dates">{dates}</span>}
