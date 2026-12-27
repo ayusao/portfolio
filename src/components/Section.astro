@@ -1,0 +1,42 @@
+---
+import type { Entry } from '../data/site';
+
+interface Props {
+  id: string;
+  heading: string;
+  entries: Entry[];
+  compact?: boolean;
+}
+
+const { id, heading, entries, compact = false } = Astro.props;
+---
+
+<section aria-labelledby={id}>
+  <h2 id={id}>{heading}</h2>
+  <div class:list={['entries', { compact }]}>
+    {
+      entries.map(({ title, href, place, dates, summary, points, tools }) => (
+        <article>
+          <div class="entry-header">
+            <div class="entry-title">
+              <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+              {compact && place && <p class="muted">{place}</p>}
+            </div>
+            {dates && <span class="dates">{dates}</span>}
+            {!dates && tools && <span class="tools">{tools.join(' · ')}</span>}
+          </div>
+          {!compact && place && <p class="muted">{place}</p>}
+          {summary && <p>{summary}</p>}
+          {points && (
+            <ul>
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          )}
+          {dates && tools && <p class="tools">{tools.join(' · ')}</p>}
+        </article>
+      ))
+    }
+  </div>
+</section>

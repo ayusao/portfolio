@@ -1,0 +1,184 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fcfcfb, #131514);
+  --ink: light-dark(#1b1e1c, #eceeec);
+  --body: light-dark(#3d4340, #c3c9c5);
+  --muted: light-dark(#69706c, #929a95);
+  --line: light-dark(#e3e6e3, #2a2e2b);
+  --accent: light-dark(#1f6b4f, #8ccfae);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 9vw, 6rem) 1.5rem;
+  background: var(--bg);
+  color: var(--body);
+  font: 1rem/1.65 'Hanken Grotesk Variable', system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.125rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h2,
+h3 {
+  font-size: 1rem;
+}
+
+h2 {
+  color: var(--accent);
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead > div {
+  padding-bottom: 1.5rem;
+}
+
+.turtle {
+  flex: none;
+  /* A block image has no text baseline gap, so the feet touch the line. */
+  display: block;
+  width: 5.5rem;
+  color: var(--accent);
+}
+
+.about {
+  margin-top: 1.5rem;
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Text-height links are too small to tap reliably on phones. */
+nav a {
+  padding: 0.5rem 0;
+}
+
+section {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.entries {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.entry-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.muted,
+.dates,
+.tools {
+  color: var(--muted);
+}
+
+.dates,
+.tools {
+  font-size: 0.875rem;
+}
+
+.dates {
+  font-variant-numeric: tabular-nums;
+}
+
+p.tools {
+  margin-top: 0.5rem;
+}
+
+.compact {
+  gap: 0.5rem;
+}
+
+.compact .entry-title {
+  display: flex;
+  gap: 0.75rem;
+}
+
+ul {
+  margin-top: 0.5rem;
+  padding-left: 1.1rem;
+}
+
+li + li {
+  margin-top: 0.35rem;
+}
+
+li::marker {
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  section {
+    grid-template-columns: 1fr;
+  }
+
+  .compact {
+    gap: 1rem;
+  }
+
+  .compact .entry-title {
+    display: block;
+  }
+}

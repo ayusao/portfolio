@@ -1,0 +1,26 @@
+---
+import Section from '../components/Section.astro';
+import Turtle from '../components/Turtle.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { links, profile, sections } from '../data/site';
+---
+
+<BaseLayout title={`${profile.name}, Software Engineer`} description={profile.description}>
+  <header>
+    <div class="masthead">
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="muted">{profile.role}</p>
+      </div>
+      <Turtle />
+    </div>
+    <p class="about">{profile.about}</p>
+    <nav aria-label="Contact and profiles">
+      {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+  </header>
+
+  <main>
+    {sections.map((section) => <Section {...section} />)}
+  </main>
+</BaseLayout>
